@@ -1,0 +1,102 @@
+[
+  {
+    "id": "1",
+    "name": "ChatGPT",
+    "description": "AI chatbot by OpenAI for conversation, writing, and coding help",
+    "category": "Productivity & Workflows",
+    "tags": ["chatbot", "writing", "coding"],
+    "pricing": "freemium",
+    "website": "https://chat.openai.com/",
+    "addedAt": "2024-01-15"
+  },
+  {
+    "id": "2",
+    "name": "Canva",
+    "description": "Graphic design platform with AI-powered templates and tools",
+    "category": "Content Creation",
+    "tags": ["design", "templates", "graphics"],
+    "pricing": "freemium",
+    "website": "https://www.canva.com/",
+    "addedAt": "2024-01-18"
+  },
+  {
+    "id": "3",
+    "name": "Ideogram",
+    "description": "AI image generation tool for creating unique visuals and art",
+    "category": "Creative & Entertainment",
+    "tags": ["images", "art", "generative"],
+    "pricing": "free",
+    "website": "https://ideogram.ai/",
+    "addedAt": "2024-01-20"
+  },
+  {
+    "id": "4",
+    "name": "MidJourney",
+    "description": "AI tool for creating high-quality generative art from text prompts",
+    "category": "Creative & Entertainment",
+    "tags": ["images", "art", "creative"],
+    "pricing": "paid",
+    "website": "https://www.midjourney.com/",
+    "addedAt": "2024-01-10"
+  },
+  {
+    "id": "5",
+    "name": "Jasper",
+    "description": "AI copywriting and content generator for marketing and blogging",
+    "category": "Content Creation",
+    "tags": ["writing", "marketing", "SEO"],
+    "pricing": "paid",
+    "website": "https://www.jasper.ai/",
+    "addedAt": "2024-01-12"
+  },
+  {
+    "id": "6",
+    "name": "Notion AI",
+    "description": "AI-powered note-taking and task management assistant",
+    "category": "Productivity & Workflows",
+    "tags": ["notes", "tasks", "knowledge"],
+    "pricing": "freemium",
+    "website": "https://www.notion.so/product/ai",
+    "addedAt": "2024-01-14"
+  },
+  {
+    "id": "7",
+    "name": "Descript",
+    "description": "AI-powered video and audio editing tool with transcription",
+    "category": "Content Creation",
+    "tags": ["video", "audio", "editing"],
+    "pricing": "freemium",
+    "website": "https://www.descript.com/",
+    "addedAt": "2024-01-22"
+  },
+  {
+    "id": "8",
+    "name": "Grammarly",
+    "description": "AI writing assistant for grammar, spelling, and style improvements",
+    "category": "Productivity & Workflows",
+    "tags": ["writing", "grammar", "productivity"],
+    "pricing": "freemium",
+    "website": "https://www.grammarly.com/",
+    "addedAt": "2024-01-21"
+  },
+  {
+    "id": "9",
+    "name": "Perplexity AI",
+    "description": "AI-powered search engine and research assistant",
+    "category": "Education & Learning",
+    "tags": ["search", "research", "knowledge"],
+    "pricing": "free",
+    "website": "https://www.perplexity.ai/",
+    "addedAt": "2024-01-08"
+  },
+  {
+    "id": "10",
+    "name": "Runway ML",
+    "description": "Creative AI suite for video editing, generative art, and filmmaking",
+    "category": "Creative & Entertainment",
+    "tags": ["video", "film", "creative"],
+    "pricing": "freemium",
+    "website": "https://runwayml.com/",
+    "addedAt": "2024-01-16"
+  }
+]

@@ -1,0 +1,56 @@
+[
+  {
+    "id": "1",
+    "name": "Productivity & Workflows",
+    "description": "Tools to boost your productivity and streamline workflows",
+    "icon": "Cogs",
+    "color": "blue",
+    "toolCount": 8,
+    "slug": "productivity-and-workflows"
+  },
+  {
+    "id": "2",
+    "name": "Content Creation",
+    "description": "AI tools for writing, design, and multimedia content",
+    "icon": "Palette",
+    "color": "emerald",
+    "toolCount": 12,
+    "slug": "content-creation"
+  },
+  {
+    "id": "3",
+    "name": "Creative & Entertainment",
+    "description": "Unleash creativity with AI-powered entertainment tools",
+    "icon": "Gamepad2",
+    "color": "purple",
+    "toolCount": 15,
+    "slug": "creative-and-entertainment"
+  },
+  {
+    "id": "4",
+    "name": "Education & Learning",
+    "description": "Learn faster and smarter with AI-enhanced education",
+    "icon": "GraduationCap",
+    "color": "blue",
+    "toolCount": 6,
+    "slug": "education-and-learning"
+  },
+  {
+    "id": "5",
+    "name": "Business & Marketing",
+    "description": "Grow your business with AI-powered marketing tools",
+    "icon": "TrendingUp",
+    "color": "orange",
+    "toolCount": 9,
+    "slug": "business-and-marketing"
+  },
+  {
+    "id": "6",
+    "name": "Developer & Technical Tools",
+    "description": "Code faster and debug smarter with AI development tools",
+    "icon": "Code",
+    "color": "green",
+    "toolCount": 11,
+    "slug": "developer-and-technical-tools"
+  }
+]
