@@ -1,0 +1,180 @@
+# Build a Simple AI Tool Directory
+
+Create a basic web app where users can browse AI tools by category, filter, and search. Keep it simple, minimal, and easy to run locally.
+
+## Tech Stack
+- Next.js (React) + TypeScript
+- Tailwind CSS
+- Local JSON file for data (no database needed)
+- No authentication
+
+## Core Features
+1. **Home Page**
+   - Search bar at the top
+   - List of categories
+   - Recent/featured tools
+
+2. **Categories**
+   - Each category has its own page
+   - Shows only tools from that category
+
+3. **Tool List Page**
+   - Grid or list of tools
+   - Filters: category (dropdown), pricing (free/freemium/paid), tags
+   - Sort: alphabetical, newest
+
+4. **Tool Detail Page**
+   - Tool name, description, category
+   - Tags
+   - Pricing info
+   - Link to website
+
+5. **Search**
+   - Keyword search across name + description + tags
+   - Client-side filtering
+
+## Data Model
+Use a simple `tools.json` file for data:
+
+```json
+[
+  {
+    "id": "1",
+    "name": "ChatGPT",
+    "description": "AI chatbot by OpenAI for conversation, writing, and coding help",
+    "category": "Productivity & Workflows",
+    "tags": ["chatbot", "writing", "coding"],
+    "pricing": "freemium",
+    "website": "https://chat.openai.com/"
+  },
+  {
+    "id": "2",
+    "name": "Canva",
+    "description": "Graphic design platform with AI-powered templates and tools",
+    "category": "Content Creation",
+    "tags": ["design", "templates", "graphics"],
+    "pricing": "freemium",
+    "website": "https://www.canva.com/"
+  },
+  {
+    "id": "3",
+    "name": "Ideogram",
+    "description": "AI image generation tool for creating unique visuals and art",
+    "category": "Creative & Entertainment",
+    "tags": ["images", "art", "generative"],
+    "pricing": "free",
+    "website": "https://ideogram.ai/"
+  },
+  {
+    "id": "4",
+    "name": "MidJourney",
+    "description": "AI tool for creating high-quality generative art from text prompts",
+    "category": "Creative & Entertainment",
+    "tags": ["images", "art", "creative"],
+    "pricing": "paid",
+    "website": "https://www.midjourney.com/"
+  },
+  {
+    "id": "5",
+    "name": "Jasper",
+    "description": "AI copywriting and content generator for marketing and blogging",
+    "category": "Content Creation",
+    "tags": ["writing", "marketing", "SEO"],
+    "pricing": "paid",
+    "website": "https://www.jasper.ai/"
+  },
+  {
+    "id": "6",
+    "name": "Notion AI",
+    "description": "AI-powered note-taking and task management assistant",
+    "category": "Productivity & Workflows",
+    "tags": ["notes", "tasks", "knowledge"],
+    "pricing": "freemium",
+    "website": "https://www.notion.so/product/ai"
+  },
+  {
+    "id": "7",
+    "name": "Descript",
+    "description": "AI-powered video and audio editing tool with transcription",
+    "category": "Content Creation",
+    "tags": ["video", "audio", "editing"],
+    "pricing": "freemium",
+    "website": "https://www.descript.com/"
+  },
+  {
+    "id": "8",
+    "name": "Grammarly",
+    "description": "AI writing assistant for grammar, spelling, and style improvements",
+    "category": "Productivity & Workflows",
+    "tags": ["writing", "grammar", "productivity"],
+    "pricing": "freemium",
+    "website": "https://www.grammarly.com/"
+  },
+  {
+    "id": "9",
+    "name": "Perplexity AI",
+    "description": "AI-powered search engine and research assistant",
+    "category": "Education & Learning",
+    "tags": ["search", "research", "knowledge"],
+    "pricing": "free",
+    "website": "https://www.perplexity.ai/"
+  },
+  {
+    "id": "10",
+    "name": "Runway ML",
+    "description": "Creative AI suite for video editing, generative art, and filmmaking",
+    "category": "Creative & Entertainment",
+    "tags": ["video", "film", "creative"],
+    "pricing": "freemium",
+    "website": "https://runwayml.com/"
+  }
+]
+
+Categories (Seed Data)
+
+    Productivity & Workflows
+
+    Content Creation
+
+    Business & Marketing
+
+    Developer & Technical Tools
+
+    Education & Learning
+
+    Creative & Entertainment
+
+    Data & Analytics
+
+    Personal Life
+
+    Specialized Industries
+
+File Structure
+
+/app
+  /page.tsx          # Home
+  /categories/[slug]/page.tsx
+  /tools/[id]/page.tsx
+/components
+  ToolCard.tsx
+  CategoryList.tsx
+  SearchBar.tsx
+  Filters.tsx
+/data
+  tools.json
+  categories.json
+
+Acceptance Criteria
+
+    User can browse categories
+
+    User can search for tools
+
+    User can filter/sort
+
+    Tool detail pages link out to external sites
+
+    All data loads from local JSON
+
+Build this as a clean, minimal Next.js app that I can run locally with npm run dev.
