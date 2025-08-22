@@ -13,7 +13,7 @@ export default function CategoryPage() {
   const categorySlug = params?.slug || "";
   
   const [searchQuery, setSearchQuery] = useState("");
-  const [selectedPricing, setSelectedPricing] = useState("");
+  const [selectedPricing, setSelectedPricing] = useState("all");
   const [sortBy, setSortBy] = useState("name");
 
   const { data: categoryTools = [], isLoading: toolsLoading } = useCategoryTools(categorySlug);
@@ -43,7 +43,7 @@ export default function CategoryPage() {
 
   const handleClearFilters = () => {
     setSearchQuery("");
-    setSelectedPricing("");
+    setSelectedPricing("all");
     setSortBy("name");
   };
 
@@ -103,7 +103,7 @@ export default function CategoryPage() {
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Filters */}
         <Filters
-          selectedCategory=""
+          selectedCategory="all"
           selectedPricing={selectedPricing}
           sortBy={sortBy}
           filteredCount={filteredTools.length}

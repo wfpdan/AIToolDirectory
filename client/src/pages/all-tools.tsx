@@ -9,8 +9,8 @@ import { searchTools, filterTools, sortTools } from "@/lib/search-utils";
 
 export default function AllToolsPage() {
   const [searchQuery, setSearchQuery] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState("");
-  const [selectedPricing, setSelectedPricing] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState("all");
+  const [selectedPricing, setSelectedPricing] = useState("all");
   const [sortBy, setSortBy] = useState("name");
 
   const { data: tools = [], isLoading } = useTools();
@@ -38,8 +38,8 @@ export default function AllToolsPage() {
 
   const handleClearFilters = () => {
     setSearchQuery("");
-    setSelectedCategory("");
-    setSelectedPricing("");
+    setSelectedCategory("all");
+    setSelectedPricing("all");
     setSortBy("name");
   };
 

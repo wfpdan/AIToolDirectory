@@ -37,7 +37,7 @@ export function Filters({
                   <SelectValue placeholder="All Categories" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="">All Categories</SelectItem>
+                  <SelectItem value="all">All Categories</SelectItem>
                   <SelectItem value="Productivity & Workflows">Productivity & Workflows</SelectItem>
                   <SelectItem value="Content Creation">Content Creation</SelectItem>
                   <SelectItem value="Creative & Entertainment">Creative & Entertainment</SelectItem>
@@ -57,7 +57,7 @@ export function Filters({
                   <SelectValue placeholder="All Pricing" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="">All Pricing</SelectItem>
+                  <SelectItem value="all">All Pricing</SelectItem>
                   <SelectItem value="free">Free</SelectItem>
                   <SelectItem value="freemium">Freemium</SelectItem>
                   <SelectItem value="paid">Paid</SelectItem>

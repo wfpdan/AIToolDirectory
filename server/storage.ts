@@ -1,4 +1,4 @@
-import { type Tool, type Category } from "@shared/schema";
+import { type Tool, type Category, type InsertCategory, type UpdateCategory } from "@shared/schema";
 import fs from "fs/promises";
 import path from "path";
 
@@ -7,6 +7,9 @@ export interface IStorage {
   getToolById(id: string): Promise<Tool | undefined>;
   getAllCategories(): Promise<Category[]>;
   getToolsByCategory(categorySlug: string): Promise<Tool[]>;
+  createCategory(category: InsertCategory): Promise<Category>;
+  updateCategory(category: UpdateCategory): Promise<Category | undefined>;
+  deleteCategory(id: string): Promise<boolean>;
 }
 
 export class MemStorage implements IStorage {
@@ -60,6 +63,47 @@ export class MemStorage implements IStorage {
     return this.tools.filter(tool => 
       tool.category.toLowerCase().replace(/\s+/g, '-').replace(/&/g, 'and') === categorySlug
     );
+  }
+
+  async createCategory(categoryData: InsertCategory): Promise<Category> {
+    await this.initialize();
+    const newCategory: Category = {
+      ...categoryData,
+      id: (this.categories.length + 1).toString(),
+      toolCount: 0,
+    };
+    this.categories.push(newCategory);
+    await this.saveCategories();
+    return newCategory;
+  }
+
+  async updateCategory(categoryData: UpdateCategory): Promise<Category | undefined> {
+    await this.initialize();
+    const index = this.categories.findIndex(cat => cat.id === categoryData.id);
+    if (index === -1) return undefined;
+    
+    this.categories[index] = { ...this.categories[index], ...categoryData };
+    await this.saveCategories();
+    return this.categories[index];
+  }
+
+  async deleteCategory(id: string): Promise<boolean> {
+    await this.initialize();
+    const index = this.categories.findIndex(cat => cat.id === id);
+    if (index === -1) return false;
+    
+    this.categories.splice(index, 1);
+    await this.saveCategories();
+    return true;
+  }
+
+  private async saveCategories() {
+    try {
+      const categoriesPath = path.resolve(process.cwd(), "client/src/data/categories.json");
+      await fs.writeFile(categoriesPath, JSON.stringify(this.categories, null, 2));
+    } catch (error) {
+      console.error("Failed to save categories:", error);
+    }
   }
 }
 

@@ -1,4 +1,4 @@
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ExternalLink, Bookmark } from "lucide-react";
@@ -53,7 +53,9 @@ export function ToolModal({ tool, isOpen, onClose }: ToolModalProps) {
                 <DialogTitle className="text-2xl font-bold text-slate-900">
                   {tool.name}
                 </DialogTitle>
-                <span className="text-slate-600">{tool.category}</span>
+                <DialogDescription className="text-slate-600">
+                  {tool.category}
+                </DialogDescription>
               </div>
             </div>
           </div>

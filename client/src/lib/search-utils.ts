@@ -25,10 +25,10 @@ export function filterTools(
   }
 ): Tool[] {
   return tools.filter((tool) => {
-    if (filters.category && tool.category !== filters.category) {
+    if (filters.category && filters.category !== "all" && tool.category !== filters.category) {
       return false;
     }
-    if (filters.pricing && tool.pricing !== filters.pricing) {
+    if (filters.pricing && filters.pricing !== "all" && tool.pricing !== filters.pricing) {
       return false;
     }
     return true;

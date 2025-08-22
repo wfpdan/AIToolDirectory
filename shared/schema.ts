@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { createInsertSchema } from "drizzle-zod";
 
 export const toolSchema = z.object({
   id: z.string(),
@@ -21,5 +22,11 @@ export const categorySchema = z.object({
   slug: z.string(),
 });
 
+// Insert schemas for forms
+export const insertCategorySchema = categorySchema.omit({ id: true, toolCount: true });
+export const updateCategorySchema = categorySchema.partial().required({ id: true });
+
 export type Tool = z.infer<typeof toolSchema>;
 export type Category = z.infer<typeof categorySchema>;
+export type InsertCategory = z.infer<typeof insertCategorySchema>;
+export type UpdateCategory = z.infer<typeof updateCategorySchema>;
