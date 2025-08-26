@@ -52,7 +52,12 @@ export class MemStorage implements IStorage {
 
   async getAllCategories(): Promise<Category[]> {
     await this.initialize();
-    return this.categories;
+    // Update tool counts based on current tool-category relationships
+    const categoriesWithCounts = this.categories.map(category => ({
+      ...category,
+      toolCount: this.tools.filter(tool => tool.categoryIds.includes(category.id)).length
+    }));
+    return categoriesWithCounts;
   }
 
   async getToolsByCategory(categorySlug: string): Promise<Tool[]> {
@@ -61,7 +66,7 @@ export class MemStorage implements IStorage {
     if (!category) return [];
     
     return this.tools.filter(tool => 
-      tool.category.toLowerCase().replace(/\s+/g, '-').replace(/&/g, 'and') === categorySlug
+      tool.categoryIds.includes(category.id)
     );
   }
 

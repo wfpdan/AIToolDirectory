@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import type { Tool } from "@shared/schema";
 import { useState } from "react";
 import { ToolModal } from "./tool-modal";
+import { useCategories, useCategoryMap } from "@/hooks/use-categories";
 
 interface ToolCardProps {
   tool: Tool;
@@ -13,6 +14,10 @@ interface ToolCardProps {
 
 export function ToolCard({ tool, showModal = false }: ToolCardProps) {
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const { data: categories = [] } = useCategories();
+  const { getCategoriesByIds } = useCategoryMap(categories);
+  
+  const toolCategories = getCategoriesByIds(tool.categoryIds || []);
 
   const getPricingColor = (pricing: string) => {
     switch (pricing) {
@@ -65,7 +70,18 @@ export function ToolCard({ tool, showModal = false }: ToolCardProps) {
               <h4 className="font-semibold text-slate-900 group-hover:text-blue-600 transition-colors">
                 {tool.name}
               </h4>
-              <span className="text-xs text-slate-500">{tool.category}</span>
+              <div className="flex flex-wrap gap-1 mt-1">
+                {toolCategories.slice(0, 2).map((category) => (
+                  <Badge key={category.id} variant="outline" className="text-xs">
+                    {category.name}
+                  </Badge>
+                ))}
+                {toolCategories.length > 2 && (
+                  <Badge variant="outline" className="text-xs">
+                    +{toolCategories.length - 2}
+                  </Badge>
+                )}
+              </div>
             </div>
           </div>
           <Badge className={getPricingColor(tool.pricing)} variant="secondary">

@@ -1,6 +1,7 @@
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { useCategories } from "@/hooks/use-categories";
 
 interface FiltersProps {
   selectedCategory: string;
@@ -23,6 +24,8 @@ export function Filters({
   onSortChange,
   onClearFilters,
 }: FiltersProps) {
+  const { data: categories = [] } = useCategories();
+  
   return (
     <Card className="mb-8">
       <CardContent className="p-6">
@@ -38,12 +41,11 @@ export function Filters({
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="all">All Categories</SelectItem>
-                  <SelectItem value="Productivity & Workflows">Productivity & Workflows</SelectItem>
-                  <SelectItem value="Content Creation">Content Creation</SelectItem>
-                  <SelectItem value="Creative & Entertainment">Creative & Entertainment</SelectItem>
-                  <SelectItem value="Education & Learning">Education & Learning</SelectItem>
-                  <SelectItem value="Business & Marketing">Business & Marketing</SelectItem>
-                  <SelectItem value="Developer & Technical Tools">Developer & Technical Tools</SelectItem>
+                  {categories.map((category) => (
+                    <SelectItem key={category.id} value={category.id}>
+                      {category.name}
+                    </SelectItem>
+                  ))}
                 </SelectContent>
               </Select>
             </div>

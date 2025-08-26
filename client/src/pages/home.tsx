@@ -6,7 +6,8 @@ import { Footer } from "@/components/layout/footer";
 import { SearchBar } from "@/components/search-bar";
 import { ToolCard } from "@/components/tool-card";
 import { CategoryCard } from "@/components/category-card";
-import { useTools, useCategories } from "@/hooks/use-tools";
+import { useTools } from "@/hooks/use-tools";
+import { useCategories, useCategoryMap } from "@/hooks/use-categories";
 import { searchTools, sortTools } from "@/lib/search-utils";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -16,6 +17,7 @@ export default function Home() {
   const [searchQuery, setSearchQuery] = useState("");
   const { data: tools = [], isLoading: toolsLoading } = useTools();
   const { data: categories = [], isLoading: categoriesLoading } = useCategories();
+  const { getCategoriesByIds } = useCategoryMap(categories);
 
   const featuredTools = useMemo(() => {
     if (!tools.length) return [];
@@ -24,13 +26,13 @@ export default function Home() {
 
   const recentTools = useMemo(() => {
     if (!tools.length) return [];
-    return sortTools(tools, "newest").slice(0, 3);
-  }, [tools]);
+    return sortTools(tools, "newest", categories).slice(0, 3);
+  }, [tools, categories]);
 
   const searchResults = useMemo(() => {
     if (!searchQuery.trim()) return [];
-    return searchTools(tools, searchQuery);
-  }, [tools, searchQuery]);
+    return searchTools(tools, searchQuery, categories);
+  }, [tools, searchQuery, categories]);
 
   const handleSearch = () => {
     if (searchQuery.trim()) {
@@ -84,7 +86,9 @@ export default function Home() {
                     >
                       <div className="flex-1">
                         <div className="font-medium text-slate-900">{tool.name}</div>
-                        <div className="text-sm text-slate-600">{tool.category}</div>
+                        <div className="text-sm text-slate-600">
+                          {getCategoriesByIds(tool.categoryIds || []).map(cat => cat.name).join(', ')}
+                        </div>
                       </div>
                       <Badge variant="secondary" className="ml-2">
                         {tool.pricing}
@@ -164,7 +168,9 @@ export default function Home() {
                         </h4>
                         <p className="text-slate-600 text-sm">{tool.description}</p>
                         <div className="flex items-center mt-1 space-x-2">
-                          <span className="text-xs text-slate-500">{tool.category}</span>
+                          <span className="text-xs text-slate-500">
+                            {getCategoriesByIds(tool.categoryIds || []).map(cat => cat.name).join(', ')}
+                          </span>
                           <span className="text-slate-300">•</span>
                           <Badge variant="secondary" className="text-xs">
                             {tool.pricing}

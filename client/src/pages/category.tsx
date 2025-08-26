@@ -5,7 +5,8 @@ import { Footer } from "@/components/layout/footer";
 import { SearchBar } from "@/components/search-bar";
 import { ToolCard } from "@/components/tool-card";
 import { Filters } from "@/components/filters";
-import { useCategoryTools, useCategories } from "@/hooks/use-tools";
+import { useCategoryTools } from "@/hooks/use-tools";
+import { useCategories } from "@/hooks/use-categories";
 import { searchTools, filterTools, sortTools } from "@/lib/search-utils";
 
 export default function CategoryPage() {
@@ -25,17 +26,17 @@ export default function CategoryPage() {
     let result = [...categoryTools];
     
     if (searchQuery) {
-      result = searchTools(result, searchQuery);
+      result = searchTools(result, searchQuery, categories);
     }
     
     result = filterTools(result, {
       pricing: selectedPricing,
     });
     
-    result = sortTools(result, sortBy);
+    result = sortTools(result, sortBy, categories);
     
     return result;
-  }, [categoryTools, searchQuery, selectedPricing, sortBy]);
+  }, [categoryTools, searchQuery, selectedPricing, sortBy, categories]);
 
   const handleSearch = () => {
     // Search is handled by the search query state

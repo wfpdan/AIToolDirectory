@@ -5,7 +5,7 @@ export const toolSchema = z.object({
   id: z.string(),
   name: z.string(),
   description: z.string(),
-  category: z.string(),
+  categoryIds: z.array(z.string()),
   tags: z.array(z.string()),
   pricing: z.enum(["free", "freemium", "paid"]),
   website: z.string().url(),

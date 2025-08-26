@@ -1,15 +1,20 @@
-import type { Tool } from "@shared/schema";
+import type { Tool, Category } from "@shared/schema";
 
-export function searchTools(tools: Tool[], query: string): Tool[] {
+export function searchTools(tools: Tool[], query: string, categories: Category[] = []): Tool[] {
   if (!query.trim()) return tools;
   
   const searchTerm = query.toLowerCase().trim();
   
   return tools.filter((tool) => {
+    // Get category names for this tool
+    const toolCategoryNames = tool.categoryIds.map(id => 
+      categories.find(cat => cat.id === id)?.name || ''
+    );
+    
     const searchableText = [
       tool.name,
       tool.description,
-      tool.category,
+      ...toolCategoryNames,
       ...tool.tags,
     ].join(" ").toLowerCase();
     
@@ -25,7 +30,7 @@ export function filterTools(
   }
 ): Tool[] {
   return tools.filter((tool) => {
-    if (filters.category && filters.category !== "all" && tool.category !== filters.category) {
+    if (filters.category && filters.category !== "all" && !tool.categoryIds.includes(filters.category)) {
       return false;
     }
     if (filters.pricing && filters.pricing !== "all" && tool.pricing !== filters.pricing) {
@@ -35,7 +40,7 @@ export function filterTools(
   });
 }
 
-export function sortTools(tools: Tool[], sortBy: string): Tool[] {
+export function sortTools(tools: Tool[], sortBy: string, categories: Category[] = []): Tool[] {
   const sorted = [...tools];
   
   switch (sortBy) {
@@ -48,7 +53,13 @@ export function sortTools(tools: Tool[], sortBy: string): Tool[] {
         return dateB.getTime() - dateA.getTime();
       });
     case "category":
-      return sorted.sort((a, b) => a.category.localeCompare(b.category));
+      return sorted.sort((a, b) => {
+        const aCategoryName = a.categoryIds[0] ? 
+          categories.find(cat => cat.id === a.categoryIds[0])?.name || '' : '';
+        const bCategoryName = b.categoryIds[0] ? 
+          categories.find(cat => cat.id === b.categoryIds[0])?.name || '' : '';
+        return aCategoryName.localeCompare(bCategoryName);
+      });
     default:
       return sorted;
   }

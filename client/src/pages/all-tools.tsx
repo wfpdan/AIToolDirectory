@@ -5,6 +5,7 @@ import { SearchBar } from "@/components/search-bar";
 import { ToolCard } from "@/components/tool-card";
 import { Filters } from "@/components/filters";
 import { useTools } from "@/hooks/use-tools";
+import { useCategories } from "@/hooks/use-categories";
 import { searchTools, filterTools, sortTools } from "@/lib/search-utils";
 
 export default function AllToolsPage() {
@@ -14,12 +15,13 @@ export default function AllToolsPage() {
   const [sortBy, setSortBy] = useState("name");
 
   const { data: tools = [], isLoading } = useTools();
+  const { data: categories = [] } = useCategories();
 
   const filteredTools = useMemo(() => {
     let result = [...tools];
     
     if (searchQuery) {
-      result = searchTools(result, searchQuery);
+      result = searchTools(result, searchQuery, categories);
     }
     
     result = filterTools(result, {
@@ -27,10 +29,10 @@ export default function AllToolsPage() {
       pricing: selectedPricing,
     });
     
-    result = sortTools(result, sortBy);
+    result = sortTools(result, sortBy, categories);
     
     return result;
-  }, [tools, searchQuery, selectedCategory, selectedPricing, sortBy]);
+  }, [tools, searchQuery, selectedCategory, selectedPricing, sortBy, categories]);
 
   const handleSearch = () => {
     // Search is handled by the search query state
