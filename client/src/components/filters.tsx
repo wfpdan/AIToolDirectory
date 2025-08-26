@@ -9,7 +9,7 @@ interface FiltersProps {
   selectedPricing: string;
   sortBy: string;
   filteredCount: number;
-  onCategoryChange: (categoryIds: string[]) => void;
+  onCategoryChange: (categoryNames: string[]) => void;
   onPricingChange: (value: string) => void;
   onSortChange: (value: string) => void;
   onClearFilters: () => void;
@@ -27,12 +27,12 @@ export function Filters({
 }: FiltersProps) {
   const { data: categories = [] } = useCategories();
   
-  const handleCategoryToggle = (categoryId: string, checked: boolean) => {
+  const handleCategoryToggle = (categoryName: string, checked: boolean) => {
     const currentCategories = selectedCategories || [];
     if (checked) {
-      onCategoryChange([...currentCategories, categoryId]);
+      onCategoryChange([...currentCategories, categoryName]);
     } else {
-      onCategoryChange(currentCategories.filter(id => id !== categoryId));
+      onCategoryChange(currentCategories.filter(name => name !== categoryName));
     }
   };
   
@@ -51,8 +51,8 @@ export function Filters({
                     <div key={category.id} className="flex items-center space-x-2">
                       <Checkbox
                         id={category.id}
-                        checked={selectedCategories?.includes(category.id) || false}
-                        onCheckedChange={(checked) => handleCategoryToggle(category.id, checked as boolean)}
+                        checked={selectedCategories?.includes(category.name) || false}
+                        onCheckedChange={(checked) => handleCategoryToggle(category.name, checked as boolean)}
                       />
                       <label
                         htmlFor={category.id}

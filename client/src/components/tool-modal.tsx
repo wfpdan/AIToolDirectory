@@ -15,7 +15,7 @@ export function ToolModal({ tool, isOpen, onClose }: ToolModalProps) {
   const { data: categories = [] } = useCategories();
   const { getCategoriesByIds } = useCategoryMap(categories);
   
-  const toolCategories = getCategoriesByIds(tool.categoryIds || []);
+  // No need to get categories by ID anymore, use categories directly
   
   const getPricingColor = (pricing: string) => {
     switch (pricing) {
@@ -60,7 +60,7 @@ export function ToolModal({ tool, isOpen, onClose }: ToolModalProps) {
                   {tool.name}
                 </DialogTitle>
                 <DialogDescription className="text-slate-600">
-                  {toolCategories.map(cat => cat.name).join(', ')}
+                  {tool.categories.slice(0, 3).join(', ')}
                 </DialogDescription>
               </div>
             </div>
@@ -79,9 +79,9 @@ export function ToolModal({ tool, isOpen, onClose }: ToolModalProps) {
               <div>
                 <span className="text-sm text-slate-500">Categories</span>
                 <div className="flex flex-wrap gap-1 mt-1">
-                  {toolCategories.map((category) => (
-                    <Badge key={category.id} variant="outline">
-                      {category.name}
+                  {tool.categories.slice(0, 4).map((category) => (
+                    <Badge key={category} variant="outline">
+                      {category}
                     </Badge>
                   ))}
                 </div>
@@ -98,11 +98,11 @@ export function ToolModal({ tool, isOpen, onClose }: ToolModalProps) {
           </div>
 
           <div>
-            <h3 className="font-semibold text-slate-900 mb-3">Tags</h3>
+            <h3 className="font-semibold text-slate-900 mb-3">All Categories</h3>
             <div className="flex flex-wrap gap-2">
-              {tool.tags.map((tag) => (
-                <Badge key={tag} variant="secondary">
-                  {tag}
+              {tool.categories.map((category) => (
+                <Badge key={category} variant="secondary">
+                  {category}
                 </Badge>
               ))}
             </div>

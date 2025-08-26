@@ -58,7 +58,7 @@ export class MemStorage implements IStorage {
     // Update tool counts based on current tool-category relationships
     const categoriesWithCounts = this.categories.map(category => ({
       ...category,
-      toolCount: this.tools.filter(tool => tool.categoryIds.includes(category.id)).length
+      toolCount: this.tools.filter(tool => tool.categories.includes(category.name)).length
     }));
     return categoriesWithCounts;
   }
@@ -69,7 +69,7 @@ export class MemStorage implements IStorage {
     if (!category) return [];
     
     return this.tools.filter(tool => 
-      tool.categoryIds.includes(category.id)
+      tool.categories.includes(category.name)
     );
   }
 

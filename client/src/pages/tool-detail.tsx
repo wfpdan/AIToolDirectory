@@ -15,7 +15,7 @@ export default function ToolDetailPage() {
   const { data: allTools = [] } = useTools();
 
   const relatedTools = allTools
-    .filter(t => t.id !== toolId && t.category === tool?.category)
+    .filter(t => t.id !== toolId && t.categories.some(cat => tool?.categories.includes(cat)))
     .slice(0, 3);
 
   const getPricingColor = (pricing: string) => {
@@ -108,7 +108,7 @@ export default function ToolDetailPage() {
                     <div>
                       <CardTitle className="text-3xl mb-2">{tool.name}</CardTitle>
                       <div className="flex items-center space-x-3">
-                        <span className="text-slate-600">{tool.category}</span>
+                        <span className="text-slate-600">{tool.categories[0] || 'Uncategorized'}</span>
                         <Badge className={getPricingColor(tool.pricing)} variant="secondary">
                           {tool.pricing}
                         </Badge>
@@ -134,11 +134,11 @@ export default function ToolDetailPage() {
                   </div>
 
                   <div>
-                    <h3 className="text-lg font-semibold text-slate-900 mb-3">Tags</h3>
+                    <h3 className="text-lg font-semibold text-slate-900 mb-3">Categories</h3>
                     <div className="flex flex-wrap gap-2">
-                      {tool.tags.map((tag) => (
-                        <Badge key={tag} variant="secondary">
-                          {tag}
+                      {tool.categories.map((category) => (
+                        <Badge key={category} variant="secondary">
+                          {category}
                         </Badge>
                       ))}
                     </div>
@@ -165,8 +165,8 @@ export default function ToolDetailPage() {
               </CardHeader>
               <CardContent className="space-y-4">
                 <div>
-                  <span className="text-sm font-medium text-slate-500">Category</span>
-                  <p className="text-slate-900">{tool.category}</p>
+                  <span className="text-sm font-medium text-slate-500">Primary Category</span>
+                  <p className="text-slate-900">{tool.categories[0] || 'Uncategorized'}</p>
                 </div>
                 <div>
                   <span className="text-sm font-medium text-slate-500">Pricing Model</span>

@@ -87,7 +87,7 @@ export default function Home() {
                       <div className="flex-1">
                         <div className="font-medium text-slate-900">{tool.name}</div>
                         <div className="text-sm text-slate-600">
-                          {getCategoriesByIds(tool.categoryIds || []).map(cat => cat.name).join(', ')}
+                          {tool.categories.slice(0, 2).join(', ')}
                         </div>
                       </div>
                       <Badge variant="secondary" className="ml-2">
@@ -169,7 +169,7 @@ export default function Home() {
                         <p className="text-slate-600 text-sm">{tool.description}</p>
                         <div className="flex items-center mt-1 space-x-2">
                           <span className="text-xs text-slate-500">
-                            {getCategoriesByIds(tool.categoryIds || []).map(cat => cat.name).join(', ')}
+                            {tool.categories.slice(0, 2).join(', ')}
                           </span>
                           <span className="text-slate-300">•</span>
                           <Badge variant="secondary" className="text-xs">
@@ -180,9 +180,9 @@ export default function Home() {
                     </div>
                     <div className="flex items-center space-x-3">
                       <div className="flex space-x-1">
-                        {tool.tags.slice(0, 2).map((tag) => (
-                          <Badge key={tag} variant="secondary" className="text-xs">
-                            {tag}
+                        {tool.categories.slice(2, 4).map((category) => (
+                          <Badge key={category} variant="secondary" className="text-xs">
+                            {category}
                           </Badge>
                         ))}
                       </div>

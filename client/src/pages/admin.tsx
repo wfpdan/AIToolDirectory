@@ -142,7 +142,7 @@ export default function AdminPage() {
         <section>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {tools.map((tool) => {
-              const toolCategories = getCategoriesByIds(tool.categoryIds || []);
+              const toolCategories = tool.categories.slice(0, 3); // Show first 3 categories
               
               return (
                 <Card key={tool.id} className="overflow-hidden">
@@ -152,8 +152,8 @@ export default function AdminPage() {
                         <CardTitle className="text-lg">{tool.name}</CardTitle>
                         <div className="flex flex-wrap gap-1 mt-2">
                           {toolCategories.map((category) => (
-                            <Badge key={category.id} variant="outline" className="text-xs">
-                              {category.name}
+                            <Badge key={category} variant="outline" className="text-xs">
+                              {category}
                             </Badge>
                           ))}
                         </div>
@@ -183,14 +183,14 @@ export default function AdminPage() {
                     </p>
                     <div className="flex items-center justify-between">
                       <div className="flex flex-wrap gap-1">
-                        {tool.tags.slice(0, 3).map((tag) => (
-                          <Badge key={tag} variant="secondary" className="text-xs">
-                            {tag}
+                        {tool.categories.slice(3, 6).map((category) => (
+                          <Badge key={category} variant="secondary" className="text-xs">
+                            {category}
                           </Badge>
                         ))}
-                        {tool.tags.length > 3 && (
+                        {tool.categories.length > 6 && (
                           <Badge variant="secondary" className="text-xs">
-                            +{tool.tags.length - 3}
+                            +{tool.categories.length - 6} more
                           </Badge>
                         )}
                       </div>
@@ -248,46 +248,43 @@ function ToolFormModal({ mode, tool, categories, onSubmit, isLoading }: ToolForm
       id: tool.id,
       name: tool.name,
       description: tool.description,
-      categoryIds: tool.categoryIds || [],
-      tags: tool.tags || [],
+      categories: tool.categories || [],
       pricing: tool.pricing,
       website: tool.website,
       addedAt: tool.addedAt,
     } : {
       name: "",
       description: "",
-      categoryIds: [],
-      tags: [],
+      categories: [],
       pricing: "free" as const,
       website: "",
       addedAt: new Date().toISOString().split('T')[0],
     },
   });
 
-  const [tagInput, setTagInput] = useState("");
+  const [categoryInput, setCategoryInput] = useState("");
 
-  const watchedCategoryIds = form.watch("categoryIds") || [];
-  const watchedTags = form.watch("tags") || [];
+  const watchedCategories = form.watch("categories") || [];
 
-  const handleCategoryChange = (categoryId: string, checked: boolean) => {
-    const currentCategories = form.getValues("categoryIds") || [];
+  const handleExistingCategoryToggle = (categoryName: string, checked: boolean) => {
+    const currentCategories = form.getValues("categories") || [];
     if (checked) {
-      form.setValue("categoryIds", [...currentCategories, categoryId]);
+      form.setValue("categories", [...currentCategories, categoryName]);
     } else {
-      form.setValue("categoryIds", currentCategories.filter(id => id !== categoryId));
+      form.setValue("categories", currentCategories.filter(name => name !== categoryName));
     }
   };
 
-  const addTag = () => {
-    const trimmedTag = tagInput.trim();
-    if (trimmedTag && !(watchedTags as string[]).includes(trimmedTag)) {
-      form.setValue("tags", [...(watchedTags as string[]), trimmedTag]);
-      setTagInput("");
+  const addCustomCategory = () => {
+    const trimmedCategory = categoryInput.trim();
+    if (trimmedCategory && !(watchedCategories as string[]).includes(trimmedCategory)) {
+      form.setValue("categories", [...(watchedCategories as string[]), trimmedCategory]);
+      setCategoryInput("");
     }
   };
 
-  const removeTag = (tagToRemove: string) => {
-    form.setValue("tags", watchedTags.filter(tag => tag !== tagToRemove));
+  const removeCategory = (categoryToRemove: string) => {
+    form.setValue("categories", (watchedCategories as string[]).filter(cat => cat !== categoryToRemove));
   };
 
   const handleSubmit = (data: any) => {
@@ -384,16 +381,16 @@ function ToolFormModal({ mode, tool, categories, onSubmit, isLoading }: ToolForm
           />
 
           <div>
-            <FormLabel>Categories ({watchedCategoryIds.length} selected)</FormLabel>
+            <FormLabel>Categories ({(watchedCategories as string[]).length} selected)</FormLabel>
             <Card className="p-3 mt-2 max-h-48 overflow-y-auto">
               <div className="space-y-2">
                 {categories.map((category) => (
                   <div key={category.id} className="flex items-center space-x-2">
                     <Checkbox
                       id={`cat-${category.id}`}
-                      checked={(watchedCategoryIds as string[]).includes(category.id)}
+                      checked={(watchedCategories as string[]).includes(category.name)}
                       onCheckedChange={(checked) => 
-                        handleCategoryChange(category.id, checked as boolean)
+                        handleExistingCategoryToggle(category.name, checked as boolean)
                       }
                     />
                     <label
@@ -409,28 +406,28 @@ function ToolFormModal({ mode, tool, categories, onSubmit, isLoading }: ToolForm
           </div>
 
           <div>
-            <FormLabel>Tags</FormLabel>
+            <FormLabel>Add Custom Categories</FormLabel>
             <div className="space-y-2 mt-2">
               <div className="flex space-x-2">
                 <Input
-                  placeholder="Enter a tag"
-                  value={tagInput}
-                  onChange={(e) => setTagInput(e.target.value)}
-                  onKeyPress={(e) => e.key === "Enter" && (e.preventDefault(), addTag())}
+                  placeholder="Enter custom category"
+                  value={categoryInput}
+                  onChange={(e) => setCategoryInput(e.target.value)}
+                  onKeyPress={(e) => e.key === "Enter" && (e.preventDefault(), addCustomCategory())}
                 />
-                <Button type="button" onClick={addTag} variant="outline">
+                <Button type="button" onClick={addCustomCategory} variant="outline">
                   Add
                 </Button>
               </div>
               <div className="flex flex-wrap gap-2">
-                {watchedTags.map((tag) => (
+                {(watchedCategories as string[]).map((category) => (
                   <Badge 
-                    key={tag} 
+                    key={category} 
                     variant="secondary" 
                     className="cursor-pointer"
-                    onClick={() => removeTag(tag)}
+                    onClick={() => removeCategory(category)}
                   >
-                    {tag} ×
+                    {category} ×
                   </Badge>
                 ))}
               </div>

@@ -3,8 +3,13 @@
     "id": "1",
     "name": "ChatGPT",
     "description": "AI chatbot by OpenAI for conversation, writing, and coding help",
-    "categoryIds": ["1", "6"],
-    "tags": ["chatbot", "writing", "coding"],
+    "categories": [
+      "Productivity & Workflows",
+      "Developer & Technical Tools",
+      "chatbot",
+      "writing",
+      "coding"
+    ],
     "pricing": "freemium",
     "website": "https://chat.openai.com/",
     "addedAt": "2024-01-15"
@@ -13,8 +18,13 @@
     "id": "2",
     "name": "Canva",
     "description": "Graphic design platform with AI-powered templates and tools",
-    "categoryIds": ["2", "5"],
-    "tags": ["design", "templates", "graphics"],
+    "categories": [
+      "Content Creation",
+      "Business & Marketing",
+      "design",
+      "templates",
+      "graphics"
+    ],
     "pricing": "freemium",
     "website": "https://www.canva.com/",
     "addedAt": "2024-01-18"
@@ -23,8 +33,13 @@
     "id": "3",
     "name": "Ideogram",
     "description": "AI image generation tool for creating unique visuals and art",
-    "categoryIds": ["3", "2"],
-    "tags": ["images", "art", "generative"],
+    "categories": [
+      "Creative & Entertainment",
+      "Content Creation",
+      "images",
+      "art",
+      "generative"
+    ],
     "pricing": "free",
     "website": "https://ideogram.ai/",
     "addedAt": "2024-01-20"
@@ -33,8 +48,13 @@
     "id": "4",
     "name": "MidJourney",
     "description": "AI tool for creating high-quality generative art from text prompts",
-    "categoryIds": ["3", "2"],
-    "tags": ["images", "art", "creative"],
+    "categories": [
+      "Creative & Entertainment",
+      "Content Creation",
+      "images",
+      "art",
+      "creative"
+    ],
     "pricing": "paid",
     "website": "https://www.midjourney.com/",
     "addedAt": "2024-01-10"
@@ -43,8 +63,13 @@
     "id": "5",
     "name": "Jasper",
     "description": "AI copywriting and content generator for marketing and blogging",
-    "categoryIds": ["2", "5"],
-    "tags": ["writing", "marketing", "SEO"],
+    "categories": [
+      "Content Creation",
+      "Business & Marketing",
+      "writing",
+      "marketing",
+      "SEO"
+    ],
     "pricing": "paid",
     "website": "https://www.jasper.ai/",
     "addedAt": "2024-01-12"
@@ -53,8 +78,12 @@
     "id": "6",
     "name": "Notion AI",
     "description": "AI-powered note-taking and task management assistant",
-    "categoryIds": ["1"],
-    "tags": ["notes", "tasks", "knowledge"],
+    "categories": [
+      "Productivity & Workflows",
+      "notes",
+      "tasks",
+      "knowledge"
+    ],
     "pricing": "freemium",
     "website": "https://www.notion.so/product/ai",
     "addedAt": "2024-01-14"
@@ -63,8 +92,13 @@
     "id": "7",
     "name": "Descript",
     "description": "AI-powered video and audio editing tool with transcription",
-    "categoryIds": ["2", "3"],
-    "tags": ["video", "audio", "editing"],
+    "categories": [
+      "Content Creation",
+      "Creative & Entertainment",
+      "video",
+      "audio",
+      "editing"
+    ],
     "pricing": "freemium",
     "website": "https://www.descript.com/",
     "addedAt": "2024-01-22"
@@ -73,8 +107,13 @@
     "id": "8",
     "name": "Grammarly",
     "description": "AI writing assistant for grammar, spelling, and style improvements",
-    "categoryIds": ["1", "2"],
-    "tags": ["writing", "grammar", "productivity"],
+    "categories": [
+      "Productivity & Workflows",
+      "Content Creation",
+      "writing",
+      "grammar",
+      "productivity"
+    ],
     "pricing": "freemium",
     "website": "https://www.grammarly.com/",
     "addedAt": "2024-01-21"
@@ -83,8 +122,13 @@
     "id": "9",
     "name": "Perplexity AI",
     "description": "AI-powered search engine and research assistant",
-    "categoryIds": ["4", "1"],
-    "tags": ["search", "research", "knowledge"],
+    "categories": [
+      "Education & Learning",
+      "Productivity & Workflows",
+      "search",
+      "research",
+      "knowledge"
+    ],
     "pricing": "free",
     "website": "https://www.perplexity.ai/",
     "addedAt": "2024-01-08"
@@ -93,8 +137,13 @@
     "id": "10",
     "name": "Runway ML",
     "description": "Creative AI suite for video editing, generative art, and filmmaking",
-    "categoryIds": ["3", "2"],
-    "tags": ["video", "film", "creative"],
+    "categories": [
+      "Creative & Entertainment",
+      "Content Creation",
+      "video",
+      "film",
+      "creative"
+    ],
     "pricing": "freemium",
     "website": "https://runwayml.com/",
     "addedAt": "2024-01-16"

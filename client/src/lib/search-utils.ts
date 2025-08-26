@@ -6,16 +6,10 @@ export function searchTools(tools: Tool[], query: string, categories: Category[]
   const searchTerm = query.toLowerCase().trim();
   
   return tools.filter((tool) => {
-    // Get category names for this tool
-    const toolCategoryNames = tool.categoryIds.map(id => 
-      categories.find(cat => cat.id === id)?.name || ''
-    );
-    
     const searchableText = [
       tool.name,
       tool.description,
-      ...toolCategoryNames,
-      ...tool.tags,
+      ...tool.categories,
     ].join(" ").toLowerCase();
     
     return searchableText.includes(searchTerm);
@@ -32,7 +26,7 @@ export function filterTools(
   return tools.filter((tool) => {
     if (filters.categories && filters.categories.length > 0) {
       // Tool must have at least one of the selected categories
-      const hasSelectedCategory = tool.categoryIds.some(id => filters.categories!.includes(id));
+      const hasSelectedCategory = tool.categories.some(category => filters.categories!.includes(category));
       if (!hasSelectedCategory) {
         return false;
       }
@@ -58,10 +52,8 @@ export function sortTools(tools: Tool[], sortBy: string, categories: Category[] 
       });
     case "category":
       return sorted.sort((a, b) => {
-        const aCategoryName = a.categoryIds[0] ? 
-          categories.find(cat => cat.id === a.categoryIds[0])?.name || '' : '';
-        const bCategoryName = b.categoryIds[0] ? 
-          categories.find(cat => cat.id === b.categoryIds[0])?.name || '' : '';
+        const aCategoryName = a.categories[0] || '';
+        const bCategoryName = b.categories[0] || '';
         return aCategoryName.localeCompare(bCategoryName);
       });
     default:

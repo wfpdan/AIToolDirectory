@@ -17,7 +17,7 @@ export function ToolCard({ tool, showModal = false }: ToolCardProps) {
   const { data: categories = [] } = useCategories();
   const { getCategoriesByIds } = useCategoryMap(categories);
   
-  const toolCategories = getCategoriesByIds(tool.categoryIds || []);
+  const toolCategories = tool.categories.slice(0, 3); // Show first 3 categories
 
   const getPricingColor = (pricing: string) => {
     switch (pricing) {
@@ -72,8 +72,8 @@ export function ToolCard({ tool, showModal = false }: ToolCardProps) {
               </h4>
               <div className="flex flex-wrap gap-1 mt-1">
                 {toolCategories.slice(0, 2).map((category) => (
-                  <Badge key={category.id} variant="outline" className="text-xs">
-                    {category.name}
+                  <Badge key={category} variant="outline" className="text-xs">
+                    {category}
                   </Badge>
                 ))}
                 {toolCategories.length > 2 && (
@@ -95,9 +95,9 @@ export function ToolCard({ tool, showModal = false }: ToolCardProps) {
         
         <div className="flex items-center justify-between">
           <div className="flex flex-wrap gap-1">
-            {tool.tags.slice(0, 3).map((tag) => (
-              <Badge key={tag} variant="secondary" className="text-xs">
-                {tag}
+            {tool.categories.slice(3, 6).map((category) => (
+              <Badge key={category} variant="secondary" className="text-xs">
+                {category}
               </Badge>
             ))}
           </div>
