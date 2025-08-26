@@ -10,7 +10,7 @@ import { searchTools, filterTools, sortTools } from "@/lib/search-utils";
 
 export default function AllToolsPage() {
   const [searchQuery, setSearchQuery] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState("all");
+  const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
   const [selectedPricing, setSelectedPricing] = useState("all");
   const [sortBy, setSortBy] = useState("name");
 
@@ -25,14 +25,14 @@ export default function AllToolsPage() {
     }
     
     result = filterTools(result, {
-      category: selectedCategory,
+      categories: selectedCategories,
       pricing: selectedPricing,
     });
     
     result = sortTools(result, sortBy, categories);
     
     return result;
-  }, [tools, searchQuery, selectedCategory, selectedPricing, sortBy, categories]);
+  }, [tools, searchQuery, selectedCategories, selectedPricing, sortBy, categories]);
 
   const handleSearch = () => {
     // Search is handled by the search query state
@@ -40,7 +40,7 @@ export default function AllToolsPage() {
 
   const handleClearFilters = () => {
     setSearchQuery("");
-    setSelectedCategory("all");
+    setSelectedCategories([]);
     setSelectedPricing("all");
     setSortBy("name");
   };
@@ -86,11 +86,11 @@ export default function AllToolsPage() {
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Filters */}
         <Filters
-          selectedCategory={selectedCategory}
+          selectedCategories={selectedCategories}
           selectedPricing={selectedPricing}
           sortBy={sortBy}
           filteredCount={filteredTools.length}
-          onCategoryChange={setSelectedCategory}
+          onCategoryChange={setSelectedCategories}
           onPricingChange={setSelectedPricing}
           onSortChange={setSortBy}
           onClearFilters={handleClearFilters}

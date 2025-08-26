@@ -1,4 +1,4 @@
-import { type Tool, type Category, type InsertCategory, type UpdateCategory } from "@shared/schema";
+import { type Tool, type Category, type InsertCategory, type UpdateCategory, type InsertTool, type UpdateTool } from "@shared/schema";
 import fs from "fs/promises";
 import path from "path";
 
@@ -10,6 +10,9 @@ export interface IStorage {
   createCategory(category: InsertCategory): Promise<Category>;
   updateCategory(category: UpdateCategory): Promise<Category | undefined>;
   deleteCategory(id: string): Promise<boolean>;
+  createTool(tool: InsertTool): Promise<Tool>;
+  updateTool(tool: UpdateTool): Promise<Tool | undefined>;
+  deleteTool(id: string): Promise<boolean>;
 }
 
 export class MemStorage implements IStorage {
@@ -102,12 +105,52 @@ export class MemStorage implements IStorage {
     return true;
   }
 
+  async createTool(toolData: InsertTool): Promise<Tool> {
+    await this.initialize();
+    const newTool: Tool = {
+      ...toolData,
+      id: (this.tools.length + 1).toString(),
+    };
+    this.tools.push(newTool);
+    await this.saveTools();
+    return newTool;
+  }
+
+  async updateTool(toolData: UpdateTool): Promise<Tool | undefined> {
+    await this.initialize();
+    const index = this.tools.findIndex(tool => tool.id === toolData.id);
+    if (index === -1) return undefined;
+    
+    this.tools[index] = { ...this.tools[index], ...toolData };
+    await this.saveTools();
+    return this.tools[index];
+  }
+
+  async deleteTool(id: string): Promise<boolean> {
+    await this.initialize();
+    const index = this.tools.findIndex(tool => tool.id === id);
+    if (index === -1) return false;
+    
+    this.tools.splice(index, 1);
+    await this.saveTools();
+    return true;
+  }
+
   private async saveCategories() {
     try {
       const categoriesPath = path.resolve(process.cwd(), "client/src/data/categories.json");
       await fs.writeFile(categoriesPath, JSON.stringify(this.categories, null, 2));
     } catch (error) {
       console.error("Failed to save categories:", error);
+    }
+  }
+
+  private async saveTools() {
+    try {
+      const toolsPath = path.resolve(process.cwd(), "client/src/data/tools.json");
+      await fs.writeFile(toolsPath, JSON.stringify(this.tools, null, 2));
+    } catch (error) {
+      console.error("Failed to save tools:", error);
     }
   }
 }

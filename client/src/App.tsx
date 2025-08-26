@@ -10,6 +10,7 @@ import CategoryPage from "@/pages/category";
 import ToolDetailPage from "@/pages/tool-detail";
 import AllToolsPage from "@/pages/all-tools";
 import ManageCategoriesPage from "@/pages/manage-categories";
+import AdminPage from "@/pages/admin";
 
 function Router() {
   return (
@@ -20,6 +21,7 @@ function Router() {
       <Route path="/tools" component={AllToolsPage} />
       <Route path="/tools/:id" component={ToolDetailPage} />
       <Route path="/manage-categories" component={ManageCategoriesPage} />
+      <Route path="/admin" component={AdminPage} />
       <Route component={NotFound} />
     </Switch>
   );

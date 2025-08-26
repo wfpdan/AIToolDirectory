@@ -1,21 +1,22 @@
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useCategories } from "@/hooks/use-categories";
 
 interface FiltersProps {
-  selectedCategory: string;
+  selectedCategories: string[];
   selectedPricing: string;
   sortBy: string;
   filteredCount: number;
-  onCategoryChange: (value: string) => void;
+  onCategoryChange: (categoryIds: string[]) => void;
   onPricingChange: (value: string) => void;
   onSortChange: (value: string) => void;
   onClearFilters: () => void;
 }
 
 export function Filters({
-  selectedCategory,
+  selectedCategories,
   selectedPricing,
   sortBy,
   filteredCount,
@@ -26,6 +27,15 @@ export function Filters({
 }: FiltersProps) {
   const { data: categories = [] } = useCategories();
   
+  const handleCategoryToggle = (categoryId: string, checked: boolean) => {
+    const currentCategories = selectedCategories || [];
+    if (checked) {
+      onCategoryChange([...currentCategories, categoryId]);
+    } else {
+      onCategoryChange(currentCategories.filter(id => id !== categoryId));
+    }
+  };
+  
   return (
     <Card className="mb-8">
       <CardContent className="p-6">
@@ -33,21 +43,27 @@ export function Filters({
           <div className="flex flex-col sm:flex-row gap-4 flex-1">
             <div className="min-w-0 flex-1">
               <label className="block text-sm font-medium text-slate-700 mb-2">
-                Category
+                Categories ({selectedCategories?.length || 0} selected)
               </label>
-              <Select value={selectedCategory} onValueChange={onCategoryChange}>
-                <SelectTrigger>
-                  <SelectValue placeholder="All Categories" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="all">All Categories</SelectItem>
+              <Card className="p-3 max-h-48 overflow-y-auto">
+                <div className="space-y-2">
                   {categories.map((category) => (
-                    <SelectItem key={category.id} value={category.id}>
-                      {category.name}
-                    </SelectItem>
+                    <div key={category.id} className="flex items-center space-x-2">
+                      <Checkbox
+                        id={category.id}
+                        checked={selectedCategories?.includes(category.id) || false}
+                        onCheckedChange={(checked) => handleCategoryToggle(category.id, checked as boolean)}
+                      />
+                      <label
+                        htmlFor={category.id}
+                        className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 cursor-pointer"
+                      >
+                        {category.name}
+                      </label>
+                    </div>
                   ))}
-                </SelectContent>
-              </Select>
+                </div>
+              </Card>
             </div>
 
             <div className="min-w-0 flex-1">

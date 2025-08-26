@@ -12,6 +12,7 @@ export function Header() {
     { name: "Home", href: "/" },
     { name: "Categories", href: "/categories" },
     { name: "All Tools", href: "/tools" },
+    { name: "Admin", href: "/admin" },
   ];
 
   return (

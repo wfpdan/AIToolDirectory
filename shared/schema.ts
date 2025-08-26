@@ -26,7 +26,12 @@ export const categorySchema = z.object({
 export const insertCategorySchema = categorySchema.omit({ id: true, toolCount: true });
 export const updateCategorySchema = categorySchema.partial().required({ id: true });
 
+export const insertToolSchema = toolSchema.omit({ id: true });
+export const updateToolSchema = toolSchema.partial().required({ id: true });
+
 export type Tool = z.infer<typeof toolSchema>;
 export type Category = z.infer<typeof categorySchema>;
 export type InsertCategory = z.infer<typeof insertCategorySchema>;
 export type UpdateCategory = z.infer<typeof updateCategorySchema>;
+export type InsertTool = z.infer<typeof insertToolSchema>;
+export type UpdateTool = z.infer<typeof updateToolSchema>;

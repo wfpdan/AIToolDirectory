@@ -25,13 +25,17 @@ export function searchTools(tools: Tool[], query: string, categories: Category[]
 export function filterTools(
   tools: Tool[],
   filters: {
-    category?: string;
+    categories?: string[];
     pricing?: string;
   }
 ): Tool[] {
   return tools.filter((tool) => {
-    if (filters.category && filters.category !== "all" && !tool.categoryIds.includes(filters.category)) {
-      return false;
+    if (filters.categories && filters.categories.length > 0) {
+      // Tool must have at least one of the selected categories
+      const hasSelectedCategory = tool.categoryIds.some(id => filters.categories!.includes(id));
+      if (!hasSelectedCategory) {
+        return false;
+      }
     }
     if (filters.pricing && filters.pricing !== "all" && tool.pricing !== filters.pricing) {
       return false;

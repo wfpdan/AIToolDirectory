@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertCategorySchema, updateCategorySchema } from "@shared/schema";
+import { insertCategorySchema, updateCategorySchema, insertToolSchema, updateToolSchema } from "@shared/schema";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // API routes for tools and categories
@@ -77,6 +77,42 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.status(204).send();
     } catch (error) {
       res.status(500).json({ error: "Failed to delete category" });
+    }
+  });
+
+  // Tool management routes
+  app.post("/api/tools", async (req, res) => {
+    try {
+      const toolData = insertToolSchema.parse(req.body);
+      const newTool = await storage.createTool(toolData);
+      res.status(201).json(newTool);
+    } catch (error) {
+      res.status(400).json({ error: "Invalid tool data" });
+    }
+  });
+
+  app.put("/api/tools/:id", async (req, res) => {
+    try {
+      const toolData = updateToolSchema.parse({ ...req.body, id: req.params.id });
+      const updatedTool = await storage.updateTool(toolData);
+      if (!updatedTool) {
+        return res.status(404).json({ error: "Tool not found" });
+      }
+      res.json(updatedTool);
+    } catch (error) {
+      res.status(400).json({ error: "Invalid tool data" });
+    }
+  });
+
+  app.delete("/api/tools/:id", async (req, res) => {
+    try {
+      const success = await storage.deleteTool(req.params.id);
+      if (!success) {
+        return res.status(404).json({ error: "Tool not found" });
+      }
+      res.status(204).send();
+    } catch (error) {
+      res.status(500).json({ error: "Failed to delete tool" });
     }
   });
 
